@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Logical Labada Per Day + Budget Era</title>
+    <style>
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #FF5722;
+            --accent-color: #2196F3;
+            --light-bg: #f5f5f5;
+            --dark-text: #333;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: var(--secondary-color);
+            font-style: italic;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .icon {
+            display: inline-block;
+            margin-right: 5px;
+        }
+        
+        .locked-closet {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .unlocked-closet {
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+        
+        .basket-outside {
+            color: var(--secondary-color);
+        }
+        
+        .basket-inside {
+            color: var(--primary-color);
+        }
+        
+        .budget-calculator {
+            background: linear-gradient(to right, #e3f2fd, #bbdefb);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .result {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-top: 15px;
+        }
+        
+        .voice-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .voice-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-size: 14px;
+        }
+        
+        .voice-btn:hover {
+            background-color: #1976D2;
+        }
+        
+        .summary-section {
+            background: linear-gradient(to right, #fff3e0, #ffe0b2);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .voice-buttons {
+                justify-content: center;
+            }
+            
+            .voice-btn {
+                flex: 1 1 45%;
+                min-width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>10 Logical Labada Per Day + Budget Era</h1>
+            <p class="subtitle">With Levothyroxine Management System</p>
+        </header>
+
+        <div class="section">
+            <h2>Laundry Schedule & Rules</h2>
+            <div class="table-container">
+                <table id="laundryTable">
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Week 1 Actions</th>
+                            <th>Week 2 Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Wednesday</strong></td>
+                            <td>
+                                <span class="icon">🧺</span>Leave laundry basket outside closet<br>
+                                <span class="icon">🔓</span>Put green flags inside locked closet<br>
+                                <span class="icon">❌</span>Red flags must stay unlocked
+                            </td>
+                            <td>
+                                <span class="icon">🧺</span>Bring laundry basket to dorm<br>
+                                <span class="icon">🪜</span>Hanger and hang all items<br>
+                                <span class="icon">✅</span>All clothes properly stored
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Thursday</strong></td>
+                            <td>
+                                <span class="icon">🧺</span>Basket remains outside closet<br>
+                                <span class="icon">🔒</span>Clean items secured in locked closet<br>
+                                <span class="icon">⚠️</span>No third-party access allowed
+                            </td>
+                            <td>
+                                <span class="icon">🧺</span>Return basket to original spot<br>
+                                <span class="icon">👕</span>All garments hung properly<br>
+                                <span class="icon">🧼</span>Maintenance check completed
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Friday</strong></td>
+                            <td>
+                                <span class="icon">🧺</span>Basket still outside closet<br>
+                                <span class="icon">🔐</span>Green flags remain locked<br>
+                                <span class="icon">💡</span>Prepare for weekend cleaning
+                            </td>
+                            <td>
+                                <span class="icon">🧺</span>Empty basket returned<br>
+                                <span class="icon">🎯</span>Organize by clothing type<br>
+                                <span class="icon">🔄</span>Rotate seasonal items
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Saturday</strong></td>
+                            <td>
+                                <span class="icon">🧺</span>Dirty clothes remain in basket<br>
+                                <span class="icon">🛏️</span>Bed sheets, blankets included<br>
+                                <span class="icon">🧦</span>All household textiles accounted for
+                            </td>
+                            <td>
+                                <span class="icon">🧺</span>Take home for washing<br>
+                                <span class="icon">🧴</span>Pre-treat stains if needed<br>
+                                <span class="icon">🌬️</span>Air dry where possible
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section budget-calculator">
+            <h2>Levothyroxine Budget Calculator</h2>
+            <div class="input-group">
+                <label for="pillCount">Daily Pill Count:</label>
+                <input type="number" id="pillCount" value="1" min="0" step="0.5">
+            </div>
+            <div class="input-group">
+                <label for="pricePerPill">Price per Tablet ($):</label>
+                <input type="number" id="pricePerPill" value="0.25" min="0" step="0.01">
+            </div>
+            <button class="voice-btn" onclick="calculateBudget()">Calculate Budget</button>
+            <div class="result" id="budgetResult"></div>
+        </div>
+
+        <div class="section">
+            <h2>The 10 Commandments of Laundry</h2>
+            <div class="voice-buttons">
+                <button class="voice-btn" onclick="speakCommand(1)">Commandment 1</button>
+                <button class="voice-btn" onclick="speakCommand(2)">Commandment 2</button>
+                <button class="voice-btn" onclick="speakCommand(3)">Commandment 3</button>
+                <button class="voice-btn" onclick="speakCommand(4)">Commandment 4</button>
+                <button class="voice-btn" onclick="speakCommand(5)">Commandment 5</button>
+                <button class="voice-btn" onclick="speakCommand(6)">Commandment 6</button>
+                <button class="voice-btn" onclick="speakCommand(7)">Commandment 7</button>
+                <button class="voice-btn" onclick="speakCommand(8)">Commandment 8</button>
+                <button class="voice-btn" onclick="speakCommand(9)">Commandment 9</button>
+                <button class="voice-btn" onclick="speakCommand(10)">Commandment 10</button>
+            </div>
+        </div>
+
+        <div class="section summary-section">
+            <h2>Weekly Laundry Summary</h2>
+            <p>Click below to hear your weekly laundry report:</p>
+            <button class="voice-btn" onclick="speakSummary()">Listen to Summary</button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize speech synthesis
+        const synth = window.speechSynthesis;
+
+        // Commandments text
+        const commandments = [
+            "Thou shalt separate colors from whites to prevent dye transfer.",
+            "Thou shalt check pockets for forgotten items before washing.",
+            "Thou shalt use appropriate water temperature for fabric care.",
+            "Thou shalt not overload the washing machine for thorough cleaning.",
+            "Thou shalt promptly remove wet clothes to prevent mildew growth.",
+            "Thou shalt sort delicates from heavy fabrics for gentle treatment.",
+            "Thou shalt regularly clean thy washing machine to maintain efficiency.",
+            "Thou shalt air dry when possible to extend garment lifespan.",
+            "Thou shalt fold clothes promptly after drying to reduce wrinkles.",
+            "Thou shalt store clean clothes in a dry, well-ventilated space."
+        ];
+
+        // Budget calculation function
+        function calculateBudget() {
+            const pillCount = parseFloat(document.getElementById('pillCount').value) || 0;
+            const pricePerPill = parseFloat(document.getElementById('pricePerPill').value) || 0;
+            const dailyCost = pillCount * pricePerPill;
+            const weeklyCost = dailyCost * 7;
+            const monthlyCost = weeklyCost * 4;
+            
+            document.getElementById('budgetResult').innerHTML = `
+                Daily Cost: $${dailyCost.toFixed(2)}<br>
+                Weekly Cost: $${weeklyCost.toFixed(2)}<br>
+                Monthly Cost: $${monthlyCost.toFixed(2)}
+            `;
+            
+            speakText(`Your daily cost is ${dailyCost.toFixed(2)} dollars. Weekly cost is ${weeklyCost.toFixed(2)} dollars. Monthly cost is ${monthlyCost.toFixed(2)} dollars.`);
+        }
+
+        // Speak commandment function
+        function speakCommand(num) {
+            const text = `Commandment ${num}: ${commandments[num-1]}`;
+            speakText(text);
+        }
+
+        // Speak summary function
+        function speakSummary() {
+            const summary = `
+                Weekly Laundry Report: 
+                In Week 1, you maintained proper organization with green flags secured in locked closets while keeping dirty items outside. 
+                By Week 2, you successfully transported all laundry to your dorm, properly hanged and stored everything. 
+                Your levothyroxine management shows consistent daily intake with calculated budget impacts.
+                Remember to always follow the 10 commandments of laundry for optimal results.
+            `;
+            speakText(summary);
+        }
+
+        // Generic speak function
+        function speakText(text) {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            synth.speak(utterance);
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            // Add some visual feedback
+            document.querySelectorAll('.voice-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    btn.style.transform = 'scale(0.95)';
+                    setTimeout(() => btn.style.transform = 'scale(1)', 150);
+                });
+            });
+        };
+    </script>
+</body>
+</html>
